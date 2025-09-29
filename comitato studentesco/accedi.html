@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accesso - Ciao.it</title>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta name="google-signin-client_id" content="138573323485-1ir2qhidi0pb862odi9d02q19t7o3bm1.apps.googleusercontent.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a73e8;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .login-section {
+            margin-bottom: 30px;
+        }
+        
+        .g_id_signin {
+            margin: 0 auto;
+            width: 240px;
+        }
+        
+        .dashboard {
+            display: none;
+        }
+        
+        .user-info {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+        
+        .user-info img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 3px solid #1a73e8;
+        }
+        
+        .user-details h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .user-details p {
+            color: #666;
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            gap: 10px;
+        }
+        
+        .btn-cogestione {
+            background: linear-gradient(to right, #4CAF50, #45a049);
+        }
+        
+        .btn-cogestione:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-merch {
+            background: linear-gradient(to right, #2196F3, #0b7dda);
+        }
+        
+        .btn-merch:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+        }
+        
+        .btn-form {
+            background: linear-gradient(to right, #FF9800, #e68900);
+        }
+        
+        .btn-form:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+        }
+        
+        .btn-logout {
+            background: linear-gradient(to right, #f44336, #d32f2f);
+            margin-top: 20px;
+        }
+        
+        .btn-logout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+        
+        .error-message {
+            color: #f44336;
+            background-color: #ffebee;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .success-message {
+            color: #4CAF50;
+            background-color: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .icon {
+            font-size: 20px;
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-info img {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Ciao.it</div>
+        <h1>Accesso Area Riservata</h1>
+        
+        <div id="login-section" class="login-section">
+<div id="g_id_onload"
+     data-client_id="235299476731-ruedeqok6pskru1fr7opgbl20eub9t6s.apps.googleusercontent.com"
+     data-callback="handleCredentialResponse"
+     data-auto_prompt="false"
+     data-context="signin"
+     data-ux_mode="popup">
+</div>
+
+<div class="g_id_signin"
+     data-type="standard"
+     data-size="large"
+     data-theme="outline"
+     data-text="sign_in_with"
+     data-shape="rectangular"
+     data-logo_alignment="left">
+</div>
+            
+            <div class="g_id_signin" data-type="standard" data-theme="filled_blue" data-text="signin_with" data-shape="rectangular" data-logo_alignment="left" data-width="300"></div>
+            
+            <div id="error-message" class="error-message">
+                Accesso consentito solo per indirizzi email @gmail.com
+            </div>
+            
+            <div id="success-message" class="success-message">
+                Accesso effettuato con successo!
+            </div>
+        </div>
+        
+        <div id="dashboard" class="dashboard">
+            <div class="user-info">
+                <img id="user-picture" src="" alt="Foto profilo">
+                <div class="user-details">
+                    <h3 id="user-name">Nome Utente</h3>
+                    <p id="user-email">email@example.com</p>
+                </div>
+            </div>
+            
+            <h2>Benvenuto nell'area riservata!</h2>
+            <p>Scegli una delle seguenti opzioni:</p>
+            
+            <a href="#" class="btn btn-cogestione">
+                <span class="icon">🏫</span>
+                Sito Cogestione
+            </a>
+            <a href="#" class="btn btn-merch">
+                <span class="icon">🛍️</span>
+                Negozio Merch
+            </a>
+            <a href="#" class="btn btn-form">
+                <span class="icon">📋</span>
+                Tutti i Form
+            </a>
+            
+            <button id="logout-btn" class="btn btn-logout">
+                <span class="icon">🚪</span>
+                Esci
+            </button>
+        </div>
+        
+        <div class="footer">
+            &copy; 2023 Ciao.it - Accesso riservato al personale autorizzato
+        </div>
+    </div>
+
+    <script>
+        function handleCredentialResponse(response) {
+  // L'ID token è il campo 'credential' della risposta
+  const id_token = response.credential;
+  
+  // Decodifica il JWT per ottenere i dati dell'utente (solo per visualizzazione lato client)
+  // Per la sicurezza, la verifica finale deve avvenire sul tuo server.
+  const user = jwt_decode(id_token); 
+
+  console.log("ID Token ricevuto:", id_token);
+  console.log("Dati utente decodificati (ESEMPIO, NON SICURO):", user);
+  
+  // Qui devi inviare l'id_token al tuo server (backend)
+  // per la validazione e la creazione/gestione della sessione utente.
+  
+  // Esempio di invio al server:
+  // fetch('/api/google-login', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ token: id_token })
+  // })
+  // .then(res => res.json())
+  // .then(data => {
+  //   if (data.success) {
+  //     // Accesso riuscito, reindirizza l'utente
+  //     window.location.href = '/dashboard';
+  //   }
+  // });
+}
+
+
+        function onSignIn(googleUser) {
+            var profile = googleUser.getBasicProfile();
+            var email = profile.getEmail();
+            
+            // Verifica che l'email sia del dominio @ciao.it
+            if (email.endsWith('@ciao.it')) {
+                // Accesso consentito
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                document.getElementById('error-message').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+                
+                // Mostra i dati dell'utente
+                document.getElementById('user-picture').src = profile.getImageUrl();
+                document.getElementById('user-name').textContent = profile.getName();
+                document.getElementById('user-email').textContent = email;
+                
+                // Nascondi il messaggio di successo dopo 3 secondi
+                setTimeout(function() {
+                    document.getElementById('success-message').style.display = 'none';
+                }, 3000);
+            } else {
+                // Accesso negato
+                document.getElementById('error-message').style.display = 'block';
+                // Disconnette l'utente
+                signOut();
+            }
+        }
+        
+        function signOut() {
+            var auth2 = gapi.auth2.getAuthInstance();
+            auth2.signOut().then(function () {
+                console.log('Utente disconnesso.');
+                document.getElementById('login-section').style.display = 'block';
+                document.getElementById('dashboard').style.display = 'none';
+                document.getElementById('error-message').style.display = 'none';
+            });
+        }
+        
+        // Gestione del logout tramite pulsante
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            signOut();
+        });
+        
+        // Inizializza l'API di Google
+        function onLoad() {
+            gapi.load('auth2', function() {
+                gapi.auth2.init();
+            });
+        }
+        
+        // Aggiungi gestori di eventi per i pulsanti della dashboard
+        document.querySelector('.btn-cogestione').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Reindirizzamento al sito della cogestione');
+            // Qui puoi inserire l'URL reale: window.location.href = 'https://sito-cogestione.ciao.it';
+        });
+        
+        document.querySelector('.btn-merch').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Reindirizzamento al negozio merch');
+            // Qui puoi inserire l'URL reale: window.location.href = 'https://merch.ciao.it';
+        });
+        
+        document.querySelector('.btn-form').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Reindirizzamento alla pagina dei form');
+            // Qui puoi inserire l'URL reale: window.location.href = 'https://forms.ciao.it';
+        });
+    </script>
+</body>
+</html>
